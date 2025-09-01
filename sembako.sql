@@ -287,8 +287,6 @@ FOREIGN KEY (id_transaksi_keluar) REFERENCES Transaksi_Keluar_2024_Utama(id_tran
 -- BAGIAN A: PENGUJIAN FRAGMENTASI HORIZONTAL
 -- ====================================================================
 -- Langkah 1: Pindahkan data dari tabel asli ke tabel fragmen.
--- Kita akan memindahkan semua data dari `Transaksi_Keluar` ke `Transaksi_Keluar_2025`
--- karena semua data sampel kita ada di tahun 2025.
 INSERT INTO Transaksi_Keluar_2025
 SELECT * FROM Transaksi_Keluar WHERE EXTRACT(YEAR FROM tanggal_keluar) = 2025;
 -- Cek Langkah 1: Lihat isi tabel fragmen 2025.
@@ -304,8 +302,6 @@ SELECT * FROM Transaksi_Keluar_2024;
 INSERT INTO Transaksi_Keluar_2025 (id_transaksi_keluar, id_barang, jumlah_keluar, tanggal_keluar, tujuan_distribusi, nomor_surat_jalan)
 VALUES (99, 1, 10.00, '2024-01-01', 'Tujuan Tes Gagal', 'SJ/TEST/FAIL');
 -- Langkah 3: Buat VIEW untuk menggabungkan semua fragmen.
--- VIEW ini bertindak seperti "jendela" yang membuat semua tabel fragmen
--- terlihat seolah-olah menjadi satu tabel besar lagi.
 CREATE OR REPLACE VIEW Transaksi_Keluar_View AS
 SELECT * FROM Transaksi_Keluar_2024
 UNION ALL
